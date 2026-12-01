@@ -5,3 +5,17 @@ rules:
     default-days: 7
   missing-timeout:
     default-minutes: 15
+
+ignores:
+  # issue_comment — документированный триггер OpenCode. Job ограничен issue (не PR),
+  # чекаутит default branch, имеет только contents:read и id-token:write, не исполняет
+  # код из комментария и запускается только для OWNER/MEMBER/COLLABORATOR.
+  # Пересмотреть до указанной даты.
+  - rule: dangerous-triggers
+    file: .github/workflows/opencode.yml
+    reason: >-
+      issue_comment is the documented OpenCode trigger. The job is limited to
+      issues (not pull requests), checks out the default branch, grants only
+      contents:read and id-token:write, never runs code from the comment, and
+      is gated on the commenter's author_association.
+    expires: "2027-06-01"
